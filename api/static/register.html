@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registro - Find Him</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="auth-panel">
+        <div class="brand">
+          <div class="brand-mark">FH</div>
+          <div>
+            <p class="brand-name">Find Him</p>
+            <h1>Crear usuario</h1>
+            <p>Encuentra a los tuyos</p>
+          </div>
+        </div>
+
+        <form id="registerForm" class="form-card">
+          <label>
+            Nombre completo
+            <input name="display_name" autocomplete="name" required />
+          </label>
+          <label>
+            Usuario
+            <input name="username" autocomplete="username" required />
+          </label>
+          <label>
+            Contrasena
+            <input name="password" type="password" autocomplete="new-password" required />
+          </label>
+          <button type="submit">Registrar</button>
+          <a class="text-link" href="/login">Ya tengo usuario</a>
+          <p id="registerError" class="error" hidden></p>
+        </form>
+      </section>
+    </main>
+    <script src="/static/register.js"></script>
+  </body>
+</html>

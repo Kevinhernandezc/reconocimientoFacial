@@ -1,0 +1,45 @@
+# Local SDK/tooling generated during development
+.flutter_home/
+app/flutter/
+tools/ngrok/ngrok.exe
+tools/ngrok/ngrok.zip
+tools/ngrok/ngrok.yml
+tools/ngrok/ngrok.log
+
+# Python
+api/.venv/
+api/__pycache__/
+api/**/__pycache__/
+api/*.pyc
+api/data/
+api/uvicorn.out.log
+api/uvicorn.err.log
+.env
+api/.env
+
+# Flutter/Dart
+face_video_app/.dart_tool/
+face_video_app/.flutter-plugins
+face_video_app/.flutter-plugins-dependencies
+face_video_app/build/
+face_video_app/.metadata
+
+# Android/iOS generated local files
+face_video_app/android/.gradle/
+face_video_app/android/build/
+face_video_app/android/local.properties
+face_video_app/android/app/debug/
+face_video_app/android/app/profile/
+face_video_app/android/app/release/
+face_video_app/ios/Pods/
+face_video_app/ios/.symlinks/
+face_video_app/ios/Flutter/ephemeral/
+face_video_app/ios/Flutter/Generated.xcconfig
+face_video_app/ios/Flutter/flutter_export_environment.sh
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store

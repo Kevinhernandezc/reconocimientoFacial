@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find Him - Panel Principal</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Find Him</p>
+            <h1>Analisis de rostros</h1>
+            <p class="topbar-subtitle">Encuentra a los tuyos</p>
+          </div>
+          <button id="logoutButton" class="ghost-button" type="button">Salir</button>
+        </header>
+
+        <nav class="tabs" aria-label="Secciones principales">
+          <button class="tab-button active" data-tab="dashboardTab" type="button">Dashboard</button>
+          <button class="tab-button" data-tab="uploadTab" type="button">Cargas</button>
+        </nav>
+
+        <section id="dashboardTab" class="tab-panel active">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Personas reconocidas este mes</span>
+              <strong>42</strong>
+              <small>+18% contra el mes anterior</small>
+            </article>
+            <article class="metric-card">
+              <span>Videos analizados</span>
+              <strong>17</strong>
+              <small>Promedio de 4.8 min por video</small>
+            </article>
+            <article class="metric-card">
+              <span>Coincidencia promedio</span>
+              <strong>86%</strong>
+              <small>Umbral actual 0.35</small>
+            </article>
+            <article class="metric-card">
+              <span>Fotos de referencia</span>
+              <strong>128</strong>
+              <small>Datos demo para presentacion</small>
+            </article>
+          </div>
+
+          <section class="results-panel full-width">
+            <div class="panel-header">
+              <div>
+                <h2>Actividad reciente</h2>
+                <p>Datos inventados para la vista principal de la demo.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Persona</th>
+                    <th>Origen</th>
+                    <th>Confianza</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Ana Morales</td><td>entrada_norte.mp4</td><td class="percent">91%</td><td>Reconocida</td></tr>
+                  <tr><td>Carlos Rivera</td><td>pasillo_02.mp4</td><td class="percent">84%</td><td>Reconocida</td></tr>
+                  <tr><td>Lucia Perez</td><td>lobby_tarde.mp4</td><td class="percent">79%</td><td>Revision</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="uploadTab" class="tab-panel">
+          <section class="workspace">
+            <form id="imageForm" class="upload-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Fotos de referencia</h2>
+                <p>Registra una persona con su CUI y sube una o varias imagenes.</p>
+              </div>
+            </div>
+
+              <div class="person-fields">
+                <label>
+                  Nombre completo
+                  <input id="personName" name="label" placeholder="Ej. Maria Gomez" required />
+                </label>
+                <label>
+                  CUI
+                  <input id="personIdentifier" name="person_identifier" placeholder="Ej. 1234567890101" required />
+                </label>
+              </div>
+
+              <label class="file-drop compact">
+                <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp" multiple required />
+                <span class="file-icon">+</span>
+                <strong id="imageFileName">Seleccionar imagenes</strong>
+                <small>JPG, PNG o WEBP</small>
+              </label>
+
+              <button id="saveImagesButton" type="submit">Guardar persona e imagenes</button>
+              <p id="imageStatus" class="status">Listo para registrar persona.</p>
+            </form>
+
+            <form id="videoForm" class="upload-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Video a analizar</h2>
+                  <p>Selecciona un MP4 para validar si aparecen personas registradas.</p>
+                </div>
+              </div>
+
+              <label class="file-drop compact">
+                <input id="videoInput" type="file" accept="video/mp4,video/*" required />
+                <span class="file-icon">+</span>
+                <strong id="fileName">Seleccionar video</strong>
+                <small>MP4 recomendado</small>
+              </label>
+
+              <div class="controls">
+                <label>
+                  Intervalo de frames
+                  <input id="frameInterval" type="number" min="1" value="5" />
+                </label>
+                <label>
+                  Umbral
+                  <input id="threshold" type="number" min="0.1" max="1" step="0.01" value="0.75" />
+                </label>
+              </div>
+
+              <button id="analyzeButton" type="submit">Analizar video</button>
+              <div id="progress" class="progress" hidden><span></span></div>
+              <p id="statusText" class="status">Listo para cargar video.</p>
+            </form>
+          </section>
+
+          <section class="results-panel full-width">
+            <div class="panel-header">
+              <div>
+                <h2>Resultados</h2>
+                <p id="summaryText">Aun no hay analisis ejecutado.</p>
+              </div>
+            </div>
+
+            <div id="emptyState" class="empty-state">
+              <span id="topPercent">0%</span>
+              <p id="emptyStateText">Las coincidencias apareceran aqui.</p>
+            </div>
+
+            <div id="resultsTableWrap" class="table-wrap" hidden>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Persona</th>
+                    <th>CUI</th>
+                    <th>Frame</th>
+                    <th>Porcentaje</th>
+                    <th>Distancia</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/static/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find Him - Analisis de rostros</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="auth-panel">
+        <div class="brand">
+          <div class="brand-mark">FH</div>
+          <div>
+            <p class="brand-name">Find Him</p>
+            <h1>Analisis de rostros</h1>
+            <p>Encuentra a los tuyos</p>
+          </div>
+        </div>
+
+        <form id="loginForm" class="form-card">
+          <label>
+            Usuario
+            <input id="username" name="username" autocomplete="username" value="admin" required />
+          </label>
+          <label>
+            Contrasena
+            <input id="password" name="password" type="password" autocomplete="current-password" value="admin123" required />
+          </label>
+          <button type="submit">Entrar</button>
+          <a class="text-link" href="/register">Crear usuario</a>
+          <p id="loginError" class="error" hidden></p>
+        </form>
+      </section>
+    </main>
+    <script src="/static/login.js"></script>
+  </body>
+</html>
